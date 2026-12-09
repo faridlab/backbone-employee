@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "gender", rename_all = "snake_case")]
 pub enum Gender {
+    #[default]
     Male,
     Female,
 }
@@ -29,13 +28,7 @@ impl FromStr for Gender {
         match s.to_lowercase().as_str() {
             "male" => Ok(Self::Male),
             "female" => Ok(Self::Female),
-            _ => Err(format!("Unknown Gender variant: {}", s)),
+            _ => Err(format!("Unknown Gender variant: {s}")),
         }
-    }
-}
-
-impl Default for Gender {
-    fn default() -> Self {
-        Self::Male
     }
 }

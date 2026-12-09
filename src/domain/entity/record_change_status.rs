@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "record_change_status", rename_all = "snake_case")]
 pub enum RecordChangeStatus {
+    #[default]
     Pending,
     Ready,
     Applied,
@@ -38,13 +37,7 @@ impl FromStr for RecordChangeStatus {
             "applied" => Ok(Self::Applied),
             "rejected" => Ok(Self::Rejected),
             "cancelled" => Ok(Self::Cancelled),
-            _ => Err(format!("Unknown RecordChangeStatus variant: {}", s)),
+            _ => Err(format!("Unknown RecordChangeStatus variant: {s}")),
         }
-    }
-}
-
-impl Default for RecordChangeStatus {
-    fn default() -> Self {
-        Self::Pending
     }
 }

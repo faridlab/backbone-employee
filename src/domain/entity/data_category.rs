@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "data_category", rename_all = "snake_case")]
 pub enum DataCategory {
+    #[default]
     Identity,
     Financial,
     Family,
@@ -44,13 +43,7 @@ impl FromStr for DataCategory {
             "employment" => Ok(Self::Employment),
             "health" => Ok(Self::Health),
             "biometric" => Ok(Self::Biometric),
-            _ => Err(format!("Unknown DataCategory variant: {}", s)),
+            _ => Err(format!("Unknown DataCategory variant: {s}")),
         }
-    }
-}
-
-impl Default for DataCategory {
-    fn default() -> Self {
-        Self::Identity
     }
 }

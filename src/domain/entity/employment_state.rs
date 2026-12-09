@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "employment_state", rename_all = "snake_case")]
 pub enum EmploymentState {
+    #[default]
     Active,
     Inactive,
 }
@@ -29,13 +28,7 @@ impl FromStr for EmploymentState {
         match s.to_lowercase().as_str() {
             "active" => Ok(Self::Active),
             "inactive" => Ok(Self::Inactive),
-            _ => Err(format!("Unknown EmploymentState variant: {}", s)),
+            _ => Err(format!("Unknown EmploymentState variant: {s}")),
         }
-    }
-}
-
-impl Default for EmploymentState {
-    fn default() -> Self {
-        Self::Active
     }
 }

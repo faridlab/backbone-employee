@@ -5,11 +5,9 @@
 //! DDD Repository traits - define persistence contracts for aggregates.
 //! Implementations should be in the infrastructure layer.
 
-
 pub mod bank_repository;
 pub mod data_consent_repository;
 pub mod data_subject_request_repository;
-pub mod employee_repository;
 pub mod employee_bank_account_repository;
 pub mod employee_bpjs_repository;
 pub mod employee_certification_repository;
@@ -17,120 +15,79 @@ pub mod employee_contact_repository;
 pub mod employee_education_repository;
 pub mod employee_family_repository;
 pub mod employee_identity_repository;
+pub mod employee_repository;
 pub mod employee_tax_repository;
 pub mod employee_work_experience_repository;
-pub mod employment_repository;
 pub mod employment_history_repository;
+pub mod employment_repository;
 pub mod pii_access_log_repository;
 pub mod record_change_request_repository;
 pub mod religion_repository;
 
 // Re-exports
-pub use bank_repository::{
-    BankRepository,
-    BankPaginationParams,
-    BankPaginatedResult,
-    BankFilter,
-};
+pub use bank_repository::{BankFilter, BankPaginatedResult, BankPaginationParams, BankRepository};
 pub use data_consent_repository::{
+    DataConsentFilter, DataConsentPaginatedResult, DataConsentPaginationParams,
     DataConsentRepository,
-    DataConsentPaginationParams,
-    DataConsentPaginatedResult,
-    DataConsentFilter,
 };
 pub use data_subject_request_repository::{
-    DataSubjectRequestRepository,
-    DataSubjectRequestPaginationParams,
-    DataSubjectRequestPaginatedResult,
-    DataSubjectRequestFilter,
-};
-pub use employee_repository::{
-    EmployeeRepository,
-    EmployeePaginationParams,
-    EmployeePaginatedResult,
-    EmployeeFilter,
+    DataSubjectRequestFilter, DataSubjectRequestPaginatedResult,
+    DataSubjectRequestPaginationParams, DataSubjectRequestRepository,
 };
 pub use employee_bank_account_repository::{
-    EmployeeBankAccountRepository,
-    EmployeeBankAccountPaginationParams,
-    EmployeeBankAccountPaginatedResult,
-    EmployeeBankAccountFilter,
+    EmployeeBankAccountFilter, EmployeeBankAccountPaginatedResult,
+    EmployeeBankAccountPaginationParams, EmployeeBankAccountRepository,
 };
 pub use employee_bpjs_repository::{
+    EmployeeBpjsFilter, EmployeeBpjsPaginatedResult, EmployeeBpjsPaginationParams,
     EmployeeBpjsRepository,
-    EmployeeBpjsPaginationParams,
-    EmployeeBpjsPaginatedResult,
-    EmployeeBpjsFilter,
 };
 pub use employee_certification_repository::{
-    EmployeeCertificationRepository,
-    EmployeeCertificationPaginationParams,
-    EmployeeCertificationPaginatedResult,
-    EmployeeCertificationFilter,
+    EmployeeCertificationFilter, EmployeeCertificationPaginatedResult,
+    EmployeeCertificationPaginationParams, EmployeeCertificationRepository,
 };
 pub use employee_contact_repository::{
+    EmployeeContactFilter, EmployeeContactPaginatedResult, EmployeeContactPaginationParams,
     EmployeeContactRepository,
-    EmployeeContactPaginationParams,
-    EmployeeContactPaginatedResult,
-    EmployeeContactFilter,
 };
 pub use employee_education_repository::{
+    EmployeeEducationFilter, EmployeeEducationPaginatedResult, EmployeeEducationPaginationParams,
     EmployeeEducationRepository,
-    EmployeeEducationPaginationParams,
-    EmployeeEducationPaginatedResult,
-    EmployeeEducationFilter,
 };
 pub use employee_family_repository::{
+    EmployeeFamilyFilter, EmployeeFamilyPaginatedResult, EmployeeFamilyPaginationParams,
     EmployeeFamilyRepository,
-    EmployeeFamilyPaginationParams,
-    EmployeeFamilyPaginatedResult,
-    EmployeeFamilyFilter,
 };
 pub use employee_identity_repository::{
+    EmployeeIdentityFilter, EmployeeIdentityPaginatedResult, EmployeeIdentityPaginationParams,
     EmployeeIdentityRepository,
-    EmployeeIdentityPaginationParams,
-    EmployeeIdentityPaginatedResult,
-    EmployeeIdentityFilter,
+};
+pub use employee_repository::{
+    EmployeeFilter, EmployeePaginatedResult, EmployeePaginationParams, EmployeeRepository,
 };
 pub use employee_tax_repository::{
+    EmployeeTaxFilter, EmployeeTaxPaginatedResult, EmployeeTaxPaginationParams,
     EmployeeTaxRepository,
-    EmployeeTaxPaginationParams,
-    EmployeeTaxPaginatedResult,
-    EmployeeTaxFilter,
 };
 pub use employee_work_experience_repository::{
-    EmployeeWorkExperienceRepository,
-    EmployeeWorkExperiencePaginationParams,
-    EmployeeWorkExperiencePaginatedResult,
-    EmployeeWorkExperienceFilter,
-};
-pub use employment_repository::{
-    EmploymentRepository,
-    EmploymentPaginationParams,
-    EmploymentPaginatedResult,
-    EmploymentFilter,
+    EmployeeWorkExperienceFilter, EmployeeWorkExperiencePaginatedResult,
+    EmployeeWorkExperiencePaginationParams, EmployeeWorkExperienceRepository,
 };
 pub use employment_history_repository::{
+    EmploymentHistoryFilter, EmploymentHistoryPaginatedResult, EmploymentHistoryPaginationParams,
     EmploymentHistoryRepository,
-    EmploymentHistoryPaginationParams,
-    EmploymentHistoryPaginatedResult,
-    EmploymentHistoryFilter,
+};
+pub use employment_repository::{
+    EmploymentFilter, EmploymentPaginatedResult, EmploymentPaginationParams, EmploymentRepository,
 };
 pub use pii_access_log_repository::{
+    PiiAccessLogFilter, PiiAccessLogPaginatedResult, PiiAccessLogPaginationParams,
     PiiAccessLogRepository,
-    PiiAccessLogPaginationParams,
-    PiiAccessLogPaginatedResult,
-    PiiAccessLogFilter,
 };
 pub use record_change_request_repository::{
-    RecordChangeRequestRepository,
-    RecordChangeRequestPaginationParams,
-    RecordChangeRequestPaginatedResult,
-    RecordChangeRequestFilter,
+    RecordChangeRequestFilter, RecordChangeRequestPaginatedResult,
+    RecordChangeRequestPaginationParams, RecordChangeRequestRepository,
 };
 pub use religion_repository::{
-    ReligionRepository,
-    ReligionPaginationParams,
-    ReligionPaginatedResult,
-    ReligionFilter,
+    ReligionFilter, ReligionPaginatedResult, ReligionPaginationParams, ReligionRepository,
 };

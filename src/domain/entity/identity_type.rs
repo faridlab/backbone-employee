@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "identity_type", rename_all = "snake_case")]
 pub enum IdentityType {
+    #[default]
     Id,
     Passport,
 }
@@ -29,13 +28,7 @@ impl FromStr for IdentityType {
         match s.to_lowercase().as_str() {
             "id" => Ok(Self::Id),
             "passport" => Ok(Self::Passport),
-            _ => Err(format!("Unknown IdentityType variant: {}", s)),
+            _ => Err(format!("Unknown IdentityType variant: {s}")),
         }
-    }
-}
-
-impl Default for IdentityType {
-    fn default() -> Self {
-        Self::Id
     }
 }

@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "ter_category", rename_all = "snake_case")]
 pub enum TerCategory {
+    #[default]
     TerA,
     TerB,
     TerC,
@@ -32,13 +31,7 @@ impl FromStr for TerCategory {
             "ter_a" => Ok(Self::TerA),
             "ter_b" => Ok(Self::TerB),
             "ter_c" => Ok(Self::TerC),
-            _ => Err(format!("Unknown TerCategory variant: {}", s)),
+            _ => Err(format!("Unknown TerCategory variant: {s}")),
         }
-    }
-}
-
-impl Default for TerCategory {
-    fn default() -> Self {
-        Self::TerA
     }
 }

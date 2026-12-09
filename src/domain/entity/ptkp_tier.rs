@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "ptkp_tier", rename_all = "snake_case")]
 pub enum PtkpTier {
+    #[default]
     Tk0,
     Tk1,
     Tk2,
@@ -47,13 +46,7 @@ impl FromStr for PtkpTier {
             "k1" => Ok(Self::K1),
             "k2" => Ok(Self::K2),
             "k3" => Ok(Self::K3),
-            _ => Err(format!("Unknown PtkpTier variant: {}", s)),
+            _ => Err(format!("Unknown PtkpTier variant: {s}")),
         }
-    }
-}
-
-impl Default for PtkpTier {
-    fn default() -> Self {
-        Self::Tk0
     }
 }

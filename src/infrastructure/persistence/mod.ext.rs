@@ -3,3 +3,9 @@
 
 pub mod employee_public_repository;
 pub use employee_public_repository::{EmployeePublicRepository, EmployeePublicRow};
+
+// The hand-owned CRUD repositories: the generated index declares nothing for a user_owned file.
+mod employee_family_repository;
+mod employee_tax_repository;
+pub use employee_family_repository::EmployeeFamilyRepository;
+pub use employee_tax_repository::EmployeeTaxRepository;
