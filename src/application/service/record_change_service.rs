@@ -79,11 +79,13 @@ impl RecordChangeService {
 
     /// Wire the approvals port (the composing service's adapter).
     pub fn set_approvals(&self, port: std::sync::Arc<dyn RecordChangeFilingPort>) {
-        *self.approvals.write().expect("record approvals lock poisoned") = port;
+        // The lock guards one pointer swap, which cannot be left half-done, so a poisoned
+        // lock still holds a whole value: take it back instead of panicking.
+        *self.approvals.write().unwrap_or_else(std::sync::PoisonError::into_inner) = port;
     }
 
     fn approvals(&self) -> std::sync::Arc<dyn RecordChangeFilingPort> {
-        self.approvals.read().expect("record approvals lock poisoned").clone()
+        self.approvals.read().unwrap_or_else(std::sync::PoisonError::into_inner).clone()
     }
 
     /// File a change request: the row lands pending with its before/after,
