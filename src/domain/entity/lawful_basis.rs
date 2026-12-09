@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "lawful_basis", rename_all = "snake_case")]
 pub enum LawfulBasis {
+    #[default]
     Consent,
     Contract,
     LegalObligation,
@@ -41,13 +40,7 @@ impl FromStr for LawfulBasis {
             "employment" => Ok(Self::Employment),
             "vital_interest" => Ok(Self::VitalInterest),
             "legitimate_interest" => Ok(Self::LegitimateInterest),
-            _ => Err(format!("Unknown LawfulBasis variant: {}", s)),
+            _ => Err(format!("Unknown LawfulBasis variant: {s}")),
         }
-    }
-}
-
-impl Default for LawfulBasis {
-    fn default() -> Self {
-        Self::Consent
     }
 }

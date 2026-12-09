@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "family_relationship", rename_all = "snake_case")]
 pub enum FamilyRelationship {
+    #[default]
     Spouse,
     Child,
     Parent,
@@ -38,13 +37,7 @@ impl FromStr for FamilyRelationship {
             "parent" => Ok(Self::Parent),
             "sibling" => Ok(Self::Sibling),
             "other" => Ok(Self::Other),
-            _ => Err(format!("Unknown FamilyRelationship variant: {}", s)),
+            _ => Err(format!("Unknown FamilyRelationship variant: {s}")),
         }
-    }
-}
-
-impl Default for FamilyRelationship {
-    fn default() -> Self {
-        Self::Spouse
     }
 }

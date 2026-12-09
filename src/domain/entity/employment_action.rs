@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "employment_action", rename_all = "snake_case")]
 pub enum EmploymentAction {
+    #[default]
     Hire,
     Transfer,
     Promotion,
@@ -44,13 +43,7 @@ impl FromStr for EmploymentAction {
             "role_change" => Ok(Self::RoleChange),
             "reinstatement" => Ok(Self::Reinstatement),
             "confirmation" => Ok(Self::Confirmation),
-            _ => Err(format!("Unknown EmploymentAction variant: {}", s)),
+            _ => Err(format!("Unknown EmploymentAction variant: {s}")),
         }
-    }
-}
-
-impl Default for EmploymentAction {
-    fn default() -> Self {
-        Self::Hire
     }
 }

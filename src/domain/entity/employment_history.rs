@@ -1,20 +1,28 @@
-use chrono::{DateTime, Utc, NaiveDate};
+use chrono::{DateTime, NaiveDate, Utc};
 use serde::{Deserialize, Serialize};
-use sqlx::FromRow;
 use uuid::Uuid;
 
-use super::EmploymentAction;
 use super::AuditMetadata;
+use super::EmploymentAction;
 
-/// Strongly-typed ID for EmploymentHistory
+/// Strongly-typed ID for `EmploymentHistory`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct EmploymentHistoryId(pub Uuid);
 
 impl EmploymentHistoryId {
-    pub fn new(id: Uuid) -> Self { Self(id) }
-    pub fn generate() -> Self { Self(Uuid::new_v4()) }
-    pub fn into_inner(self) -> Uuid { self.0 }
+    #[must_use]
+    pub fn new(id: Uuid) -> Self {
+        Self(id)
+    }
+    #[must_use]
+    pub fn generate() -> Self {
+        Self(Uuid::new_v4())
+    }
+    #[must_use]
+    pub fn into_inner(self) -> Uuid {
+        self.0
+    }
 }
 
 impl std::fmt::Display for EmploymentHistoryId {
@@ -31,23 +39,31 @@ impl std::str::FromStr for EmploymentHistoryId {
 }
 
 impl From<Uuid> for EmploymentHistoryId {
-    fn from(id: Uuid) -> Self { Self(id) }
+    fn from(id: Uuid) -> Self {
+        Self(id)
+    }
 }
 
 impl From<EmploymentHistoryId> for Uuid {
-    fn from(id: EmploymentHistoryId) -> Self { id.0 }
+    fn from(id: EmploymentHistoryId) -> Self {
+        id.0
+    }
 }
 
 impl AsRef<Uuid> for EmploymentHistoryId {
-    fn as_ref(&self) -> &Uuid { &self.0 }
+    fn as_ref(&self) -> &Uuid {
+        &self.0
+    }
 }
 
 impl std::ops::Deref for EmploymentHistoryId {
     type Target = Uuid;
-    fn deref(&self) -> &Self::Target { &self.0 }
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct EmploymentHistory {
     pub id: Uuid,
     pub employee_id: Uuid,
@@ -62,17 +78,18 @@ pub struct EmploymentHistory {
     pub reference_id: Option<Uuid>,
     pub note: Option<String>,
     #[serde(default)]
-    #[sqlx(json)]
     pub metadata: AuditMetadata,
 }
 
 impl EmploymentHistory {
-    /// Create a builder for EmploymentHistory
+    /// Create a builder for `EmploymentHistory`
+    #[must_use]
     pub fn builder() -> EmploymentHistoryBuilder {
         <EmploymentHistoryBuilder as Default>::default()
     }
 
-    /// Create a new EmploymentHistory with required fields
+    /// Create a new `EmploymentHistory` with required fields
+    #[must_use]
     pub fn new(employee_id: Uuid, effective_date: NaiveDate, action: EmploymentAction) -> Self {
         Self {
             id: Uuid::new_v4(),
@@ -92,103 +109,120 @@ impl EmploymentHistory {
     }
 
     /// Get the entity's unique identifier
+    #[must_use]
     pub fn id(&self) -> &Uuid {
         &self.id
     }
 
     /// Get a strongly-typed ID for this entity
+    #[must_use]
     pub fn typed_id(&self) -> EmploymentHistoryId {
         EmploymentHistoryId(self.id)
     }
 
     /// Get when this entity was created
+    #[must_use]
     pub fn created_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.created_at.as_ref()
     }
 
     /// Get when this entity was last updated
+    #[must_use]
     pub fn updated_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.updated_at.as_ref()
     }
 
     /// Check if this entity is soft deleted
+    #[must_use]
     pub fn is_deleted(&self) -> bool {
         self.metadata.deleted_at.is_some()
     }
 
     /// Check if this entity is active (not deleted)
+    #[must_use]
     pub fn is_active(&self) -> bool {
         self.metadata.deleted_at.is_none()
     }
 
     /// Get when this entity was deleted
+    #[must_use]
     pub fn deleted_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.deleted_at.as_ref()
     }
 
     /// Get who created this entity
+    #[must_use]
     pub fn created_by(&self) -> Option<&Uuid> {
         self.metadata.created_by.as_ref()
     }
 
     /// Get who last updated this entity
+    #[must_use]
     pub fn updated_by(&self) -> Option<&Uuid> {
         self.metadata.updated_by.as_ref()
     }
 
     /// Get who deleted this entity
+    #[must_use]
     pub fn deleted_by(&self) -> Option<&Uuid> {
         self.metadata.deleted_by.as_ref()
     }
-
 
     // ==========================================================
     // Fluent Setters (with_* for optional fields)
     // ==========================================================
 
-    /// Set the position_id_from field (chainable)
+    /// Set the `position_id_from` field (chainable)
+    #[must_use]
     pub fn with_position_id_from(mut self, value: Uuid) -> Self {
         self.position_id_from = Some(value);
         self
     }
 
-    /// Set the position_id_to field (chainable)
+    /// Set the `position_id_to` field (chainable)
+    #[must_use]
     pub fn with_position_id_to(mut self, value: Uuid) -> Self {
         self.position_id_to = Some(value);
         self
     }
 
-    /// Set the level_id_from field (chainable)
+    /// Set the `level_id_from` field (chainable)
+    #[must_use]
     pub fn with_level_id_from(mut self, value: Uuid) -> Self {
         self.level_id_from = Some(value);
         self
     }
 
-    /// Set the level_id_to field (chainable)
+    /// Set the `level_id_to` field (chainable)
+    #[must_use]
     pub fn with_level_id_to(mut self, value: Uuid) -> Self {
         self.level_id_to = Some(value);
         self
     }
 
-    /// Set the department_id_from field (chainable)
+    /// Set the `department_id_from` field (chainable)
+    #[must_use]
     pub fn with_department_id_from(mut self, value: Uuid) -> Self {
         self.department_id_from = Some(value);
         self
     }
 
-    /// Set the department_id_to field (chainable)
+    /// Set the `department_id_to` field (chainable)
+    #[must_use]
     pub fn with_department_id_to(mut self, value: Uuid) -> Self {
         self.department_id_to = Some(value);
         self
     }
 
-    /// Set the reference_id field (chainable)
+    /// Set the `reference_id` field (chainable)
+    #[must_use]
     pub fn with_reference_id(mut self, value: Uuid) -> Self {
         self.reference_id = Some(value);
         self
     }
 
-    /// Set the note field (chainable)
+    /// Set the `note` field (chainable)
+    #[must_use]
     pub fn with_note(mut self, value: String) -> Self {
         self.note = Some(value);
         self
@@ -203,43 +237,64 @@ impl EmploymentHistory {
         for (key, value) in fields {
             match key.as_str() {
                 "employee_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.employee_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.employee_id = v;
+                    }
                 }
                 "effective_date" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.effective_date = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.effective_date = v;
+                    }
                 }
                 "action" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.action = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.action = v;
+                    }
                 }
                 "position_id_from" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.position_id_from = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.position_id_from = v;
+                    }
                 }
                 "position_id_to" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.position_id_to = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.position_id_to = v;
+                    }
                 }
                 "level_id_from" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.level_id_from = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.level_id_from = v;
+                    }
                 }
                 "level_id_to" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.level_id_to = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.level_id_to = v;
+                    }
                 }
                 "department_id_from" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.department_id_from = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.department_id_from = v;
+                    }
                 }
                 "department_id_to" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.department_id_to = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.department_id_to = v;
+                    }
                 }
                 "reference_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.reference_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.reference_id = v;
+                    }
                 }
                 "note" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.note = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.note = v;
+                    }
                 }
                 _ => {} // ignore unknown fields
             }
         }
     }
-
 }
 
 impl super::Entity for EmploymentHistory {
@@ -256,17 +311,19 @@ impl super::Entity for EmploymentHistory {
 
 impl backbone_core::PersistentEntity for EmploymentHistory {
     fn references() -> &'static [backbone_core::Reference] {
-        const REFERENCES: &[backbone_core::Reference] = &[
-            backbone_core::Reference::new("employee_id", "employee.employees", "id"),
-        ];
+        const REFERENCES: &[backbone_core::Reference] = &[backbone_core::Reference::new(
+            "employee_id",
+            "employee.employees",
+            "id",
+        )];
         REFERENCES
     }
     fn entity_id(&self) -> String {
         self.id.to_string()
     }
     fn set_entity_id(&mut self, id: String) {
-        if let Ok(uuid) = uuid::Uuid::parse_str(&id) {
-            self.id = uuid;
+        if let Ok(key) = uuid::Uuid::parse_str(&id) {
+            self.id = key;
         }
     }
     fn created_at(&self) -> Option<chrono::DateTime<chrono::Utc>> {
@@ -307,10 +364,10 @@ impl backbone_orm::EntityRepoMeta for EmploymentHistory {
     }
 }
 
-/// Builder for EmploymentHistory entity
+/// Builder for the `EmploymentHistory` entity
 ///
-/// Provides a fluent API for constructing EmploymentHistory instances.
-/// System fields (id, metadata, timestamps) are auto-initialized.
+/// Provides a fluent API for constructing `EmploymentHistory` instances.
+/// System fields (`id`, `metadata`, timestamps) are auto-initialized.
 #[derive(Debug, Clone, Default)]
 pub struct EmploymentHistoryBuilder {
     employee_id: Option<Uuid>,
@@ -327,79 +384,98 @@ pub struct EmploymentHistoryBuilder {
 }
 
 impl EmploymentHistoryBuilder {
-    /// Set the employee_id field (required)
+    /// Set the `employee_id` field (required)
+    #[must_use]
     pub fn employee_id(mut self, value: Uuid) -> Self {
         self.employee_id = Some(value);
         self
     }
 
-    /// Set the effective_date field (required)
+    /// Set the `effective_date` field (required)
+    #[must_use]
     pub fn effective_date(mut self, value: NaiveDate) -> Self {
         self.effective_date = Some(value);
         self
     }
 
-    /// Set the action field (required)
+    /// Set the `action` field (required)
+    #[must_use]
     pub fn action(mut self, value: EmploymentAction) -> Self {
         self.action = Some(value);
         self
     }
 
-    /// Set the position_id_from field (optional)
+    /// Set the `position_id_from` field (optional)
+    #[must_use]
     pub fn position_id_from(mut self, value: Uuid) -> Self {
         self.position_id_from = Some(value);
         self
     }
 
-    /// Set the position_id_to field (optional)
+    /// Set the `position_id_to` field (optional)
+    #[must_use]
     pub fn position_id_to(mut self, value: Uuid) -> Self {
         self.position_id_to = Some(value);
         self
     }
 
-    /// Set the level_id_from field (optional)
+    /// Set the `level_id_from` field (optional)
+    #[must_use]
     pub fn level_id_from(mut self, value: Uuid) -> Self {
         self.level_id_from = Some(value);
         self
     }
 
-    /// Set the level_id_to field (optional)
+    /// Set the `level_id_to` field (optional)
+    #[must_use]
     pub fn level_id_to(mut self, value: Uuid) -> Self {
         self.level_id_to = Some(value);
         self
     }
 
-    /// Set the department_id_from field (optional)
+    /// Set the `department_id_from` field (optional)
+    #[must_use]
     pub fn department_id_from(mut self, value: Uuid) -> Self {
         self.department_id_from = Some(value);
         self
     }
 
-    /// Set the department_id_to field (optional)
+    /// Set the `department_id_to` field (optional)
+    #[must_use]
     pub fn department_id_to(mut self, value: Uuid) -> Self {
         self.department_id_to = Some(value);
         self
     }
 
-    /// Set the reference_id field (optional)
+    /// Set the `reference_id` field (optional)
+    #[must_use]
     pub fn reference_id(mut self, value: Uuid) -> Self {
         self.reference_id = Some(value);
         self
     }
 
-    /// Set the note field (optional)
+    /// Set the `note` field (optional)
+    #[must_use]
     pub fn note(mut self, value: String) -> Self {
         self.note = Some(value);
         self
     }
 
-    /// Build the EmploymentHistory entity
+    /// Build the `EmploymentHistory` entity
     ///
-    /// Returns Err if any required field without a default is missing.
+    /// # Errors
+    ///
+    /// Returns `Err` if any required field without a default is missing.
     pub fn build(self) -> Result<EmploymentHistory, String> {
-        let employee_id = self.employee_id.ok_or_else(|| "employee_id is required".to_string())?;
-        let effective_date = self.effective_date.ok_or_else(|| "effective_date is required".to_string())?;
-        let action = self.action.ok_or_else(|| "action is required".to_string())?;
+        let employee_id = self
+            .employee_id
+            .ok_or_else(|| "employee_id is required".to_string())?;
+        let effective_date = self
+            .effective_date
+            .ok_or_else(|| "effective_date is required".to_string())?;
+        let action = self
+            .action
+            .ok_or_else(|| "action is required".to_string())?;
 
         Ok(EmploymentHistory {
             id: Uuid::new_v4(),

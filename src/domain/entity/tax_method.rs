@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "tax_method", rename_all = "snake_case")]
 pub enum TaxMethod {
+    #[default]
     Gross,
     GrossUp,
     Netto,
@@ -32,13 +31,7 @@ impl FromStr for TaxMethod {
             "gross" => Ok(Self::Gross),
             "gross_up" => Ok(Self::GrossUp),
             "netto" => Ok(Self::Netto),
-            _ => Err(format!("Unknown TaxMethod variant: {}", s)),
+            _ => Err(format!("Unknown TaxMethod variant: {s}")),
         }
-    }
-}
-
-impl Default for TaxMethod {
-    fn default() -> Self {
-        Self::Gross
     }
 }

@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "data_subject_right", rename_all = "snake_case")]
 pub enum DataSubjectRight {
+    #[default]
     Access,
     Rectify,
     Erase,
@@ -41,13 +40,7 @@ impl FromStr for DataSubjectRight {
             "export" => Ok(Self::Export),
             "object" => Ok(Self::Object),
             "restrict" => Ok(Self::Restrict),
-            _ => Err(format!("Unknown DataSubjectRight variant: {}", s)),
+            _ => Err(format!("Unknown DataSubjectRight variant: {s}")),
         }
-    }
-}
-
-impl Default for DataSubjectRight {
-    fn default() -> Self {
-        Self::Access
     }
 }

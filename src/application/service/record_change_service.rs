@@ -13,7 +13,6 @@
 //! edit screens rather than this lane inventing writes for fields with
 //! consent gates (see consent_guard) or satellite shapes.
 
-use chrono::Utc;
 use sqlx::PgPool;
 use std::sync::RwLock;
 use uuid::Uuid;

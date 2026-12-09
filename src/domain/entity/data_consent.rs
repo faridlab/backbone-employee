@@ -1,21 +1,29 @@
-use chrono::{DateTime, Utc, NaiveDate};
+use chrono::{DateTime, NaiveDate, Utc};
 use serde::{Deserialize, Serialize};
-use sqlx::FromRow;
 use uuid::Uuid;
 
+use super::AuditMetadata;
 use super::DataCategory;
 use super::LawfulBasis;
-use super::AuditMetadata;
 
-/// Strongly-typed ID for DataConsent
+/// Strongly-typed ID for `DataConsent`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct DataConsentId(pub Uuid);
 
 impl DataConsentId {
-    pub fn new(id: Uuid) -> Self { Self(id) }
-    pub fn generate() -> Self { Self(Uuid::new_v4()) }
-    pub fn into_inner(self) -> Uuid { self.0 }
+    #[must_use]
+    pub fn new(id: Uuid) -> Self {
+        Self(id)
+    }
+    #[must_use]
+    pub fn generate() -> Self {
+        Self(Uuid::new_v4())
+    }
+    #[must_use]
+    pub fn into_inner(self) -> Uuid {
+        self.0
+    }
 }
 
 impl std::fmt::Display for DataConsentId {
@@ -32,23 +40,31 @@ impl std::str::FromStr for DataConsentId {
 }
 
 impl From<Uuid> for DataConsentId {
-    fn from(id: Uuid) -> Self { Self(id) }
+    fn from(id: Uuid) -> Self {
+        Self(id)
+    }
 }
 
 impl From<DataConsentId> for Uuid {
-    fn from(id: DataConsentId) -> Self { id.0 }
+    fn from(id: DataConsentId) -> Self {
+        id.0
+    }
 }
 
 impl AsRef<Uuid> for DataConsentId {
-    fn as_ref(&self) -> &Uuid { &self.0 }
+    fn as_ref(&self) -> &Uuid {
+        &self.0
+    }
 }
 
 impl std::ops::Deref for DataConsentId {
     type Target = Uuid;
-    fn deref(&self) -> &Self::Target { &self.0 }
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DataConsent {
     pub id: Uuid,
     pub employee_id: Uuid,
@@ -60,17 +76,18 @@ pub struct DataConsent {
     pub retention_until: Option<NaiveDate>,
     pub withdrawn_at: Option<DateTime<Utc>>,
     #[serde(default)]
-    #[sqlx(json)]
     pub metadata: AuditMetadata,
 }
 
 impl DataConsent {
-    /// Create a builder for DataConsent
+    /// Create a builder for `DataConsent`
+    #[must_use]
     pub fn builder() -> DataConsentBuilder {
         <DataConsentBuilder as Default>::default()
     }
 
-    /// Create a new DataConsent with required fields
+    /// Create a new `DataConsent` with required fields
+    #[must_use]
     pub fn new(employee_id: Uuid, data_category: DataCategory, lawful_basis: LawfulBasis) -> Self {
         Self {
             id: Uuid::new_v4(),
@@ -87,85 +104,99 @@ impl DataConsent {
     }
 
     /// Get the entity's unique identifier
+    #[must_use]
     pub fn id(&self) -> &Uuid {
         &self.id
     }
 
     /// Get a strongly-typed ID for this entity
+    #[must_use]
     pub fn typed_id(&self) -> DataConsentId {
         DataConsentId(self.id)
     }
 
     /// Get when this entity was created
+    #[must_use]
     pub fn created_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.created_at.as_ref()
     }
 
     /// Get when this entity was last updated
+    #[must_use]
     pub fn updated_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.updated_at.as_ref()
     }
 
     /// Check if this entity is soft deleted
+    #[must_use]
     pub fn is_deleted(&self) -> bool {
         self.metadata.deleted_at.is_some()
     }
 
     /// Check if this entity is active (not deleted)
+    #[must_use]
     pub fn is_active(&self) -> bool {
         self.metadata.deleted_at.is_none()
     }
 
     /// Get when this entity was deleted
+    #[must_use]
     pub fn deleted_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.deleted_at.as_ref()
     }
 
     /// Get who created this entity
+    #[must_use]
     pub fn created_by(&self) -> Option<&Uuid> {
         self.metadata.created_by.as_ref()
     }
 
     /// Get who last updated this entity
+    #[must_use]
     pub fn updated_by(&self) -> Option<&Uuid> {
         self.metadata.updated_by.as_ref()
     }
 
     /// Get who deleted this entity
+    #[must_use]
     pub fn deleted_by(&self) -> Option<&Uuid> {
         self.metadata.deleted_by.as_ref()
     }
-
 
     // ==========================================================
     // Fluent Setters (with_* for optional fields)
     // ==========================================================
 
-    /// Set the consent_given_at field (chainable)
+    /// Set the `consent_given_at` field (chainable)
+    #[must_use]
     pub fn with_consent_given_at(mut self, value: DateTime<Utc>) -> Self {
         self.consent_given_at = Some(value);
         self
     }
 
-    /// Set the consent_method field (chainable)
+    /// Set the `consent_method` field (chainable)
+    #[must_use]
     pub fn with_consent_method(mut self, value: String) -> Self {
         self.consent_method = Some(value);
         self
     }
 
-    /// Set the privacy_notice_version field (chainable)
+    /// Set the `privacy_notice_version` field (chainable)
+    #[must_use]
     pub fn with_privacy_notice_version(mut self, value: String) -> Self {
         self.privacy_notice_version = Some(value);
         self
     }
 
-    /// Set the retention_until field (chainable)
+    /// Set the `retention_until` field (chainable)
+    #[must_use]
     pub fn with_retention_until(mut self, value: NaiveDate) -> Self {
         self.retention_until = Some(value);
         self
     }
 
-    /// Set the withdrawn_at field (chainable)
+    /// Set the `withdrawn_at` field (chainable)
+    #[must_use]
     pub fn with_withdrawn_at(mut self, value: DateTime<Utc>) -> Self {
         self.withdrawn_at = Some(value);
         self
@@ -180,34 +211,49 @@ impl DataConsent {
         for (key, value) in fields {
             match key.as_str() {
                 "employee_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.employee_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.employee_id = v;
+                    }
                 }
                 "data_category" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.data_category = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.data_category = v;
+                    }
                 }
                 "lawful_basis" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.lawful_basis = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.lawful_basis = v;
+                    }
                 }
                 "consent_given_at" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.consent_given_at = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.consent_given_at = v;
+                    }
                 }
                 "consent_method" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.consent_method = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.consent_method = v;
+                    }
                 }
                 "privacy_notice_version" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.privacy_notice_version = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.privacy_notice_version = v;
+                    }
                 }
                 "retention_until" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.retention_until = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.retention_until = v;
+                    }
                 }
                 "withdrawn_at" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.withdrawn_at = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.withdrawn_at = v;
+                    }
                 }
                 _ => {} // ignore unknown fields
             }
         }
     }
-
 }
 
 impl super::Entity for DataConsent {
@@ -224,17 +270,19 @@ impl super::Entity for DataConsent {
 
 impl backbone_core::PersistentEntity for DataConsent {
     fn references() -> &'static [backbone_core::Reference] {
-        const REFERENCES: &[backbone_core::Reference] = &[
-            backbone_core::Reference::new("employee_id", "employee.employees", "id"),
-        ];
+        const REFERENCES: &[backbone_core::Reference] = &[backbone_core::Reference::new(
+            "employee_id",
+            "employee.employees",
+            "id",
+        )];
         REFERENCES
     }
     fn entity_id(&self) -> String {
         self.id.to_string()
     }
     fn set_entity_id(&mut self, id: String) {
-        if let Ok(uuid) = uuid::Uuid::parse_str(&id) {
-            self.id = uuid;
+        if let Ok(key) = uuid::Uuid::parse_str(&id) {
+            self.id = key;
         }
     }
     fn created_at(&self) -> Option<chrono::DateTime<chrono::Utc>> {
@@ -277,10 +325,10 @@ impl backbone_orm::EntityRepoMeta for DataConsent {
     }
 }
 
-/// Builder for DataConsent entity
+/// Builder for the `DataConsent` entity
 ///
-/// Provides a fluent API for constructing DataConsent instances.
-/// System fields (id, metadata, timestamps) are auto-initialized.
+/// Provides a fluent API for constructing `DataConsent` instances.
+/// System fields (`id`, `metadata`, timestamps) are auto-initialized.
 #[derive(Debug, Clone, Default)]
 pub struct DataConsentBuilder {
     employee_id: Option<Uuid>,
@@ -294,61 +342,77 @@ pub struct DataConsentBuilder {
 }
 
 impl DataConsentBuilder {
-    /// Set the employee_id field (required)
+    /// Set the `employee_id` field (required)
+    #[must_use]
     pub fn employee_id(mut self, value: Uuid) -> Self {
         self.employee_id = Some(value);
         self
     }
 
-    /// Set the data_category field (required)
+    /// Set the `data_category` field (required)
+    #[must_use]
     pub fn data_category(mut self, value: DataCategory) -> Self {
         self.data_category = Some(value);
         self
     }
 
-    /// Set the lawful_basis field (required)
+    /// Set the `lawful_basis` field (required)
+    #[must_use]
     pub fn lawful_basis(mut self, value: LawfulBasis) -> Self {
         self.lawful_basis = Some(value);
         self
     }
 
-    /// Set the consent_given_at field (optional)
+    /// Set the `consent_given_at` field (optional)
+    #[must_use]
     pub fn consent_given_at(mut self, value: DateTime<Utc>) -> Self {
         self.consent_given_at = Some(value);
         self
     }
 
-    /// Set the consent_method field (optional)
+    /// Set the `consent_method` field (optional)
+    #[must_use]
     pub fn consent_method(mut self, value: String) -> Self {
         self.consent_method = Some(value);
         self
     }
 
-    /// Set the privacy_notice_version field (optional)
+    /// Set the `privacy_notice_version` field (optional)
+    #[must_use]
     pub fn privacy_notice_version(mut self, value: String) -> Self {
         self.privacy_notice_version = Some(value);
         self
     }
 
-    /// Set the retention_until field (optional)
+    /// Set the `retention_until` field (optional)
+    #[must_use]
     pub fn retention_until(mut self, value: NaiveDate) -> Self {
         self.retention_until = Some(value);
         self
     }
 
-    /// Set the withdrawn_at field (optional)
+    /// Set the `withdrawn_at` field (optional)
+    #[must_use]
     pub fn withdrawn_at(mut self, value: DateTime<Utc>) -> Self {
         self.withdrawn_at = Some(value);
         self
     }
 
-    /// Build the DataConsent entity
+    /// Build the `DataConsent` entity
     ///
-    /// Returns Err if any required field without a default is missing.
+    /// # Errors
+    ///
+    /// Returns `Err` if any required field without a default is missing.
     pub fn build(self) -> Result<DataConsent, String> {
-        let employee_id = self.employee_id.ok_or_else(|| "employee_id is required".to_string())?;
-        let data_category = self.data_category.ok_or_else(|| "data_category is required".to_string())?;
-        let lawful_basis = self.lawful_basis.ok_or_else(|| "lawful_basis is required".to_string())?;
+        let employee_id = self
+            .employee_id
+            .ok_or_else(|| "employee_id is required".to_string())?;
+        let data_category = self
+            .data_category
+            .ok_or_else(|| "data_category is required".to_string())?;
+        let lawful_basis = self
+            .lawful_basis
+            .ok_or_else(|| "lawful_basis is required".to_string())?;
 
         Ok(DataConsent {
             id: Uuid::new_v4(),

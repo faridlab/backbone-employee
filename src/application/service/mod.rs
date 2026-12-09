@@ -10,7 +10,6 @@ pub use error::{ServiceError, ServiceResult};
 pub mod bank_service;
 pub mod data_consent_service;
 pub mod data_subject_request_service;
-pub mod employee_service;
 pub mod employee_bank_account_service;
 pub mod employee_bpjs_service;
 pub mod employee_certification_service;
@@ -18,54 +17,55 @@ pub mod employee_contact_service;
 pub mod employee_education_service;
 pub mod employee_family_service;
 pub mod employee_identity_service;
+pub mod employee_service;
 pub mod employee_tax_service;
 pub mod employee_work_experience_service;
-pub mod employment_service;
 pub mod employment_history_service;
+pub mod employment_service;
 pub mod pii_access_log_service;
 pub mod record_change_request_service;
 pub mod religion_service;
 
-
-pub use bank_service::BankService;
-pub use data_consent_service::DataConsentService;
-pub use data_subject_request_service::DataSubjectRequestService;
-pub use employee_service::EmployeeService;
-pub use employee_bank_account_service::EmployeeBankAccountService;
-pub use employee_bpjs_service::EmployeeBpjsService;
-pub use employee_certification_service::EmployeeCertificationService;
-pub use employee_contact_service::EmployeeContactService;
-pub use employee_education_service::EmployeeEducationService;
-pub use employee_family_service::EmployeeFamilyService;
-pub use employee_identity_service::EmployeeIdentityService;
-pub use employee_tax_service::EmployeeTaxService;
-pub use employee_work_experience_service::EmployeeWorkExperienceService;
-pub use employment_service::EmploymentService;
-pub use employment_history_service::EmploymentHistoryService;
-pub use pii_access_log_service::PiiAccessLogService;
-pub use record_change_request_service::RecordChangeRequestService;
-pub use religion_service::ReligionService;
 pub use bank_service::BankRowRules;
+pub use bank_service::BankService;
 pub use data_consent_service::DataConsentRowRules;
+pub use data_consent_service::DataConsentService;
 pub use data_subject_request_service::DataSubjectRequestRowRules;
-pub use employee_service::EmployeeRowRules;
+pub use data_subject_request_service::DataSubjectRequestService;
 pub use employee_bank_account_service::EmployeeBankAccountRowRules;
+pub use employee_bank_account_service::EmployeeBankAccountService;
 pub use employee_bpjs_service::EmployeeBpjsRowRules;
+pub use employee_bpjs_service::EmployeeBpjsService;
 pub use employee_certification_service::EmployeeCertificationRowRules;
+pub use employee_certification_service::EmployeeCertificationService;
 pub use employee_contact_service::EmployeeContactRowRules;
+pub use employee_contact_service::EmployeeContactService;
 pub use employee_education_service::EmployeeEducationRowRules;
+pub use employee_education_service::EmployeeEducationService;
 pub use employee_family_service::EmployeeFamilyRowRules;
+pub use employee_family_service::EmployeeFamilyService;
 pub use employee_identity_service::EmployeeIdentityRowRules;
+pub use employee_identity_service::EmployeeIdentityService;
+pub use employee_service::EmployeeRowRules;
+pub use employee_service::EmployeeService;
 pub use employee_tax_service::EmployeeTaxRowRules;
+pub use employee_tax_service::EmployeeTaxService;
 pub use employee_work_experience_service::EmployeeWorkExperienceRowRules;
-pub use employment_service::EmploymentRowRules;
+pub use employee_work_experience_service::EmployeeWorkExperienceService;
 pub use employment_history_service::EmploymentHistoryRowRules;
+pub use employment_history_service::EmploymentHistoryService;
+pub use employment_service::EmploymentRowRules;
+pub use employment_service::EmploymentService;
 pub use pii_access_log_service::PiiAccessLogRowRules;
+pub use pii_access_log_service::PiiAccessLogService;
 pub use record_change_request_service::RecordChangeRequestRowRules;
+pub use record_change_request_service::RecordChangeRequestService;
 pub use religion_service::ReligionRowRules;
+pub use religion_service::ReligionService;
 
 /// A `BankService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_bank_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::BankRepository>,
 ) -> BankService {
@@ -74,22 +74,27 @@ pub fn build_bank_service(
 
 /// A `DataConsentService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_data_consent_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::DataConsentRepository>,
 ) -> DataConsentService {
-    DataConsentService::with_repository(repository).with_guard(std::sync::Arc::new(DataConsentRowRules))
+    DataConsentService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(DataConsentRowRules))
 }
 
 /// A `DataSubjectRequestService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_data_subject_request_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::DataSubjectRequestRepository>,
 ) -> DataSubjectRequestService {
-    DataSubjectRequestService::with_repository(repository).with_guard(std::sync::Arc::new(DataSubjectRequestRowRules))
+    DataSubjectRequestService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(DataSubjectRequestRowRules))
 }
 
 /// A `EmployeeService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_employee_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::EmployeeRepository>,
 ) -> EmployeeService {
@@ -98,110 +103,139 @@ pub fn build_employee_service(
 
 /// A `EmployeeBankAccountService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_employee_bank_account_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::EmployeeBankAccountRepository>,
 ) -> EmployeeBankAccountService {
-    EmployeeBankAccountService::with_repository(repository).with_guard(std::sync::Arc::new(EmployeeBankAccountRowRules))
+    EmployeeBankAccountService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(EmployeeBankAccountRowRules))
 }
 
 /// A `EmployeeBpjsService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_employee_bpjs_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::EmployeeBpjsRepository>,
 ) -> EmployeeBpjsService {
-    EmployeeBpjsService::with_repository(repository).with_guard(std::sync::Arc::new(EmployeeBpjsRowRules))
+    EmployeeBpjsService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(EmployeeBpjsRowRules))
 }
 
 /// A `EmployeeCertificationService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_employee_certification_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::EmployeeCertificationRepository>,
 ) -> EmployeeCertificationService {
-    EmployeeCertificationService::with_repository(repository).with_guard(std::sync::Arc::new(EmployeeCertificationRowRules))
+    EmployeeCertificationService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(EmployeeCertificationRowRules))
 }
 
 /// A `EmployeeContactService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_employee_contact_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::EmployeeContactRepository>,
 ) -> EmployeeContactService {
-    EmployeeContactService::with_repository(repository).with_guard(std::sync::Arc::new(EmployeeContactRowRules))
+    EmployeeContactService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(EmployeeContactRowRules))
 }
 
 /// A `EmployeeEducationService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_employee_education_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::EmployeeEducationRepository>,
 ) -> EmployeeEducationService {
-    EmployeeEducationService::with_repository(repository).with_guard(std::sync::Arc::new(EmployeeEducationRowRules))
+    EmployeeEducationService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(EmployeeEducationRowRules))
 }
 
 /// A `EmployeeFamilyService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_employee_family_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::EmployeeFamilyRepository>,
 ) -> EmployeeFamilyService {
-    EmployeeFamilyService::with_repository(repository).with_guard(std::sync::Arc::new(EmployeeFamilyRowRules))
+    EmployeeFamilyService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(EmployeeFamilyRowRules))
 }
 
 /// A `EmployeeIdentityService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_employee_identity_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::EmployeeIdentityRepository>,
 ) -> EmployeeIdentityService {
-    EmployeeIdentityService::with_repository(repository).with_guard(std::sync::Arc::new(EmployeeIdentityRowRules))
+    EmployeeIdentityService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(EmployeeIdentityRowRules))
 }
 
 /// A `EmployeeTaxService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_employee_tax_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::EmployeeTaxRepository>,
 ) -> EmployeeTaxService {
-    EmployeeTaxService::with_repository(repository).with_guard(std::sync::Arc::new(EmployeeTaxRowRules))
+    EmployeeTaxService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(EmployeeTaxRowRules))
 }
 
 /// A `EmployeeWorkExperienceService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_employee_work_experience_service(
-    repository: std::sync::Arc<crate::infrastructure::persistence::EmployeeWorkExperienceRepository>,
+    repository: std::sync::Arc<
+        crate::infrastructure::persistence::EmployeeWorkExperienceRepository,
+    >,
 ) -> EmployeeWorkExperienceService {
-    EmployeeWorkExperienceService::with_repository(repository).with_guard(std::sync::Arc::new(EmployeeWorkExperienceRowRules))
+    EmployeeWorkExperienceService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(EmployeeWorkExperienceRowRules))
 }
 
 /// A `EmploymentService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_employment_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::EmploymentRepository>,
 ) -> EmploymentService {
-    EmploymentService::with_repository(repository).with_guard(std::sync::Arc::new(EmploymentRowRules))
+    EmploymentService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(EmploymentRowRules))
 }
 
 /// A `EmploymentHistoryService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_employment_history_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::EmploymentHistoryRepository>,
 ) -> EmploymentHistoryService {
-    EmploymentHistoryService::with_repository(repository).with_guard(std::sync::Arc::new(EmploymentHistoryRowRules))
+    EmploymentHistoryService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(EmploymentHistoryRowRules))
 }
 
 /// A `PiiAccessLogService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_pii_access_log_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::PiiAccessLogRepository>,
 ) -> PiiAccessLogService {
-    PiiAccessLogService::with_repository(repository).with_guard(std::sync::Arc::new(PiiAccessLogRowRules))
+    PiiAccessLogService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(PiiAccessLogRowRules))
 }
 
 /// A `RecordChangeRequestService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_record_change_request_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::RecordChangeRequestRepository>,
 ) -> RecordChangeRequestService {
-    RecordChangeRequestService::with_repository(repository).with_guard(std::sync::Arc::new(RecordChangeRequestRowRules))
+    RecordChangeRequestService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(RecordChangeRequestRowRules))
 }
 
 /// A `ReligionService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_religion_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::ReligionRepository>,
 ) -> ReligionService {
